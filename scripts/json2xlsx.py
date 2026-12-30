@@ -67,8 +67,8 @@ def retrieve_rows(listofjsons):
         try:
             testcases = json.loads( f.read() );
 
-            # if the file consists of a dictionnary of entries which keys are labelled '* thread-s',
-            # we assume the file concatenate several testcase groups per number of threads.
+            # if the file consists of a dictionary of entries which keys are labelled '* thread-s',
+            # we assume the file concatenates several testcase groups per number of threads.
             # treat it differently.
             if list(testcases.keys())[0].endswith('thread-s'):
                 for threadgroupname, threadgroup in testcases.items():

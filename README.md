@@ -1,5 +1,5 @@
 # p11perftest
-An utility to benchmark speed of operations of a PKCS#11 implementation.
+A utility to benchmark speed of operations of a PKCS#11 implementation.
 
 # Warning
 On Nov 30th 2023, This repo has been rebased for quality reasons. Pay attention when you are fetching or pulling from it. We apologize for the inconvenience.
@@ -15,7 +15,7 @@ On RedHat/Oracle, you can generally find Boost on RPMs, from the EPEL repository
 
 Botan has to be compiled from scratch. Check out [online instructions](https://botan.randombit.net/handbook/building.html) to compile and install it.
 
-To boostrap the autotools environment, you will need the following packages deployed on your system:
+To bootstrap the autotools environment, you will need the following packages deployed on your system:
 - [autoconf](https://www.gnu.org/software/autoconf/)
 - [automake](https://www.gnu.org/software/automake/)
 - [autoconf-archive](https://www.gnu.org/software/autoconf-archive/)
@@ -77,7 +77,7 @@ $ pip install -r requirements.txt
 | `aesecb`  | AES encryption, in ECB mode                          | 16*n, n>1                                                    | `CKM_AES_ECB`                          |
 | `aesgcm`  | AES encryption, in GCM mode, IV=12 bytes, no AAD     | 1+                                                           | `CKM_AES_GCM`                          |
 | `descbc`  | 3DES encryption, in CBC mode                         | 8*n, n>1                                                     | `CKM_DES3_CBC`                         |
-| `desecb`  | AES encryption, in ECB mode                          | 8*n, n>1                                                     | `CKM_DES3_ECB`                         |
+| `desecb`  | 3DES encryption, in ECB mode                         | 8*n, n>1                                                     | `CKM_DES3_ECB`                         |
 | `ecdh`    | Elliptic curve based Diffie Hellman key derivation   | keysize dependent                                            | `CKM_ECDH1_DERIVE`                     |
 | `ecdsa`   | ECDSA digital signature (hashing in software)        | 1+                                                           | `CKM_ECDSA`                            |
 | `hmac`    | HMAC generation                                      | 1+                  `CKM_SHA_1_HMAC`, `CKM_SHA256_HMAC`, ... |                                        |
@@ -126,7 +126,7 @@ By default, coverage for `des` includes ECB and CBC mode; coverage for `aes` inc
  - for OAEP unwrapping, `oaepunwsha1` for OAEP with SHA1 or `oaepunwsha256` for OAEP with SHA256
 
 ### algorithms and key sizes
-Some tests need more than one key type to operate. If specific key sizes are chosen, it is important to include all keys needed by the algorithms. Forgetting to give one of the key sizes lead to skip the test case, even if specified on the command line.
+Some tests need more than one key type to operate. If specific key sizes are chosen, it is important to include all keys needed by the algorithms. Forgetting to give one of the key sizes leads to skipping the test case, even if specified on the command line.
 - for JWE, both RSA and AES key sizes must be specified
 - for OAEP, both RSA and AES key sizes must be specified
 
@@ -146,7 +146,7 @@ $ scripts/json2xlsx myresults.json myresults.xlsx
 ```
 
 ## Creating graphs
-Using the spreadsheet produced at previous step, graphs can be created using `gengraph.py` from the `scripts` directory. Just provide the spreadhseet as argument, and graphs will be created automatically.
+Using the spreadsheet produced at the previous step, graphs can be created using `gengraphs.py` from the `scripts` directory. Just provide the spreadsheet as argument, and graphs will be created automatically.
 There are two possibilities for the graphs that are generated:
   1. The effect of number of threads on latency and throughput, for fixed vector sizes (this is the default). Usage: `gengraphs.py FILE [threads]` where the optional switch `threads` is redundant.
   2. The effect of vector size on latency and throughput, for fixed numbers of threads. Usage `gengraphs.py FILE size [--reglines]`, where the optional switch --reglines will draw lines of best fit for latency and throughput.
