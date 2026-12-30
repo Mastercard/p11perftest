@@ -40,7 +40,7 @@ void P11GenerateRandomBenchmark::prepare(Session &session, Object &obj, std::opt
     // TODO refactor to remote the need for a key for every benchmark
     // TODO support C_SeedRandom()
 
-    // We use the size of the "payload" to deternmine how much bytes we want
+    // We use the size of the "payload" to determine how many bytes we want
     // the payload is obviously never used.
     m_generated.resize( m_payload.size() );
 

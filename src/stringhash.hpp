@@ -25,7 +25,7 @@
 #include <cstdint>
 
 // Important note: stringhash.hpp is header only, it has no corresponding stringhash.cpp
-//                 this is because litterals are evaluated at compile-time (constexpr).
+//                 this is because literals are evaluated at compile-time (constexpr).
 //
 // To use this, you must include the header, and declare `using namespace stringhash;' in your module
 //

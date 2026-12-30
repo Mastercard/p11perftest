@@ -157,7 +157,7 @@ void P11OAEPUnwrapBenchmark::prepare(Session &session, Object &obj, std::optiona
     session.module()->C_WrapKey( session.handle(), &m_mech_rsa_pkcs_oaep, pubk_handles.front().handle(), symkey_handle, m_wrapped.data(), &wrapped_size);
     m_wrapped.resize(wrapped_size); // resize object accordingly (truncate if needed)
 
-    // finaly, cleanup generated session key:
+    // finally, cleanup generated session key:
     session.module()->C_DestroyObject(session.handle(), symkey_handle);
 
 

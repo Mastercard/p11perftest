@@ -147,7 +147,7 @@ int main(int argc, char **argv)
 	 " - aes  = aesecb + aescbc + aesgcm\n"
 	 " - des  = desecb + descbc\n"
 	 " - oaep = oaepsha1 + oaepsha256\n"
-	 " - oaepuwn = oaepunwsha1 + oaepunwsha256\n"
+	 " - oaepunw = oaepunwsha1 + oaepunwsha256\n"
 	 " - oaepenc = oaepencsha1 + oaepencsha256\n"
 	 " - jwe  = jweoaepsha1 + jweoaepsha256")
 	("vectors,v", po::value< std::string >()->default_value(default_vectors), "test vectors to use")
@@ -191,7 +191,7 @@ int main(int argc, char **argv)
 	auto implementation = Implementation{ vm["flavour"].as<std::string>() };
 	vendor = implementation.vendor();
     } catch(...) {
-	std::cerr << "Unkown or unsupported implementation flavour:" << vm["flavour"].as<std::string>() << std::endl;
+	std::cerr << "Unknown or unsupported implementation flavour:" << vm["flavour"].as<std::string>() << std::endl;
 	std::exit(EX_USAGE);
     }
 
@@ -221,7 +221,7 @@ int main(int argc, char **argv)
     }
 
     if (vm.count("library")==0 || vm.count("password")==0 || argslot==-1) {
-	std::cerr << "You must specify at leasr a path to a PKCS#11 library, a slot index and a password\n";
+	std::cerr << "You must specify at least a path to a PKCS#11 library, a slot index and a password\n";
 	std::cerr << cliopts << '\n';
 	std::exit(EX_USAGE);
     }
@@ -313,7 +313,7 @@ int main(int argc, char **argv)
 		try {
 		    session->login(p11::UserType::User, pwd );
 		} catch (p11::PKCS11_ReturnError &err) {
-		    // we ignore if we get CKR_ALREADY_LOGGED_IN, as login status is shared accross all sessions.
+		    // we ignore if we get CKR_ALREADY_LOGGED_IN, as login status is shared across all sessions.
 		    if (err.get_return_value() != p11::ReturnValue::UserAlreadyLoggedIn) {
 			// re-throw
 			throw;

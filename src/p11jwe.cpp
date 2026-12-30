@@ -227,7 +227,7 @@ void P11JWEBenchmark::prepare(Session &session, Object &obj, std::optional<size_
     session.module()->C_Encrypt(session.handle(), m_payload.data(), m_payload.size(), m_encrypted.data(), &returned_len);
     m_encrypted.resize(returned_len);
 
-    // finaly, cleanup generated session key:
+    // finally, cleanup generated session key:
     session.module()->C_DestroyObject(session.handle(), symkey_handle);
 
     // prepare data for crashtestdummy()

@@ -365,7 +365,7 @@ ptree Executor::benchmark( P11Benchmark &benchmark, const size_t iter, const siz
 	result_rows.emplace_back(std::forward_as_tuple("latency, standard deviation", "latency.stddev", std::move(latency_stddev)));
 
 	// minimum and maximum are measured directly. their error depends directly upon
-	// the measurement of two times, i.e. t2-t1. Therefore, the error on that measurment
+	// the measurement of two times, i.e. t2-t1. Therefore, the error on that measurement
 	// equals twice the precision.
 	auto latency_min_val = stats["min"]();
 	auto latency_min_err = epsilon;
